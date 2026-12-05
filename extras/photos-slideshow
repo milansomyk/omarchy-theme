@@ -1,0 +1,9 @@
+#!/bin/bash
+# Cycle wallpapers every N seconds while the "photos" theme is active.
+INTERVAL=${1:-10}
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/photos-slideshow.lock"
+flock -n 9 || exit 0  # already running
+while sleep "$INTERVAL"; do
+  [[ $(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null) == photos ]] || continue
+  omarchy theme bg next >/dev/null 2>&1
+done
