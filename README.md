@@ -2,8 +2,6 @@
 
 A warm, dark Omarchy theme with photo wallpapers and a palette pulled from the photos.
 
-![preview](preview.png)
-
 ## Install
 
 ```bash
